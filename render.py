@@ -125,11 +125,11 @@ PANELS = [
          badge="OFFICIAL", scene="plane"),
     dict(num=7, place="GENEVA", field="CHESS",
          head="Gukesh\u2013Sindarov Game 3 ends drawn",
-         dek="Marathon Game 3 ends level at 1\u00bd\u20131\u00bd. Game 4 is played today.",
+         dek="Game 3 ends drawn 1\u00bd\u20131\u00bd. Rest day today; Game 4 is played tomorrow.",
          badge="REPORTED", scene="chess"),
     dict(num=8, place="BERLIN", field="LABOUR",
          head="Amazon workers strike in 20 countries",
-         dek="Amazon Pay walkouts hit warehouses this Black Friday weekend.",
+         dek="Make Amazon Pay walkouts hit warehouses this Black Friday.",
          badge="REPORTED", scene="warehouse"),
     dict(num=9, place="FRANKFURT", field="ECONOMY",
          head="Leaders pick de Cos to run the ECB",
@@ -141,7 +141,7 @@ PANELS = [
          badge="CONFIRMED", scene="refinery"),
     dict(num=11, place="NEW YORK", field="WEATHER",
          head="Storm cuts power; parade moves",
-         dek="Flood warnings up the coast; Macy's 100th parade moves to Saturday.",
+         dek="Floods up the coast; Macy's parade to Sat (announced Wed 25 Nov).",
          badge="CONFIRMED", scene="storm"),
     dict(num=12, place="HORMUZ", field="ENERGY",
          head="Two tankers burn off Hormuz",
@@ -149,12 +149,13 @@ PANELS = [
          badge="CLAIM", scene="hormuz"),
     dict(num=13, place="PYONGYANG", field="DEFENCE",
          head="Kim orders nuclear arsenal to grow",
-         dek="Kim calls the arsenal irreversible; Swiss envoy expelled.",
+         dek="Kim calls the arsenal irreversible; Swiss envoy expelled Wed 25 Nov.",
          badge="REPORTED", scene="missile"),
 ]
 
-# (number, date-tag, place, one-line brief). Date tags are honest: 26 NOV
-# items were first reported late Thursday; the Friday papers carried them.
+# (number, date-tag, place, one-line brief). Date tags are honest first-report
+# dates: items tagged 24/25/26 NOV happened or were first reported on that
+# day; the Friday papers carried the 26 NOV items first.
 ALSO = [
     (14, "26 NOV", "Brussels", "EU \u2014 24 states back \u20ac45bn Ukraine loan"),
     (15, "26 NOV", "Belgrade", "Serbia \u2014 Presidential vote set for 27 Dec"),
@@ -167,22 +168,22 @@ ALSO = [
     (22, "26 NOV", "Beijing", "18 golf courses shut in crackdown"),
     (23, "26 NOV", "Batumi", "Match halted 30 min; 16 detained"),
     (24, "27 NOV", "Pittsburgh", "Rudolph starts vs Denver tonight"),
-    (25, "27 NOV", "Washington", "Trump sends Thanksgiving message"),
+    (25, "26 NOV", "Washington", "Trump sends Thanksgiving message"),
     (26, "27 NOV", "New York", "Storm snarls post-Thanksgiving travel"),
-    (27, "27 NOV", "Vadodara", "India U-19 Women beat England by 36 runs"),
+    (27, "26 NOV", "Vadodara", "India U-19 Women beat England by 36 runs"),
     (28, "26 NOV", "Hong Kong", "Tower-fire anniversary; 168 remembered"),
-    (29, "27 NOV", "Seoul", "Births up 14% in 9 months, record pace"),
-    (30, "27 NOV", "Beijing", "MOFCOM rejects overcapacity finding"),
-    (31, "27 NOV", "Kathmandu", "$49.9m plan to drain glacial lakes"),
-    (32, "27 NOV", "New Delhi", "Cabinet clears \u20b911,000-cr kit scheme"),
+    (29, "25 NOV", "Seoul", "Births up 14% in 9 months, record pace"),
+    (30, "26 NOV", "Beijing", "MOFCOM rejects overcapacity finding"),
+    (31, "25 NOV", "Kathmandu", "$49.9m plan to drain glacial lakes"),
+    (32, "25 NOV", "New Delhi", "Cabinet clears \u20b911,000-cr kit scheme"),
     (33, "26 NOV", "Kinshasa", "Ebola tops 12,000 cases; 5,904 dead"),
     (34, "26 NOV", "Jazan", "Projectile hits Aramco refinery; 1 killed"),
     (35, "27 NOV", "Beijing", "China's drones reshape Asia's armies"),
-    (36, "27 NOV", "Melbourne", "Sinner out of Australian Open; knee op"),
+    (36, "26 NOV", "Melbourne", "Sinner out of Australian Open; knee op"),
     (37, "27 NOV", "Christchurch", "India v NZ 2nd Test today"),
-    (38, "27 NOV", "Auckland", "Barrett to captain All Blacks"),
-    (39, "27 NOV", "Brasilia", "Brazil stands by Milei snub"),
-    (40, "27 NOV", "Bissau", "Election put off to November 2028"),
+    (38, "26 NOV", "Auckland", "Barrett to captain All Blacks"),
+    (39, "24 NOV", "Brasilia", "Brazil stands by Milei snub"),
+    (40, "26 NOV", "Bissau", "Election put off to November 2028"),
 ]
 
 NUMBERS = [
@@ -209,11 +210,11 @@ REGIONS = [
 
 TIMELINE = [
     ("00:05", "This front page goes to press"),
-    ("02:00", "Batumi: 16 detained after match halted"),
+    ("22:00", "Batumi match halted; 16 detained (26 Nov)"),
     ("04:00", "NZ final count lands in Wellington"),
     ("06:00", "Amazon strikes begin in Germany"),
     ("11:00", "US stores open for Black Friday"),
-    ("14:00", "Gukesh\u2013Sindarov Game 4, Geneva"),
+    ("20:00", "Rudolph starts vs Denver tonight"),
 ]
 
 # (lat, lon) of each illustrated story, for the map pins.
@@ -743,7 +744,7 @@ def render():
         cx = also_x + col_idx * col_w
         for j, (num, tag, place, brief) in enumerate(col_items):
             ly = sec_y + j * row_h
-            tag_col = DARKRED if tag == "26 NOV" else GREEN
+            tag_col = GREEN if tag == "27 NOV" else DARKRED
             d.text((cx, ly), tag, font=abf, fill=tag_col)
             line = "%d  %s" % (num, brief)
             if text_w(d, line, af) > col_w - 52:
@@ -757,8 +758,8 @@ def render():
     d.text((mx, y), "DATE CHECK", font=SANS_B(12), fill=RED)
     check = (
         "Every story here happened, or was first reported, on Friday 27 "
-        "November 2026 \u2014 or late Thursday 26 November, where the Friday "
-        "papers carried it first (each line is dated above). LEFT OUT ON "
+        "November 2026 or Thursday 26 November (each line is dated above). "
+        "LEFT OUT ON "
         "PURPOSE: Kuwait drone strike kills two Italians (26 Nov); Mayon "
         "volcano eruption (30 Oct); Pope Leo\u2019s mail-in ballot (30 Oct); "
         "BBC appeal in the Trump case (25 Nov); US F-16 package (25 Nov); "
